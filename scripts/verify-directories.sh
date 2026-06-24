@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/.." && pwd)"
+cd "$repo_root"
+
 required_paths=(
   "backend"
   "backend/README.md"
@@ -25,15 +29,26 @@ for path in "${required_paths[@]}"; do
   fi
 done
 
-if ! grep -q "backend/vendor/" .gitignore; then
-  echo "Missing .gitignore entry: backend/vendor/"
-  missing=1
-fi
+required_gitignore_entries=(
+  ".superpowers/"
+  ".worktrees/"
+  "backend/vendor/"
+  "backend/runtime/"
+  "backend/public/uploads/"
+  "backend/.env"
+  "frontend/node_modules/"
+  "frontend/dist/"
+  "frontend/unpackage/"
+  "frontend/.env.local"
+  "frontend/.env"
+)
 
-if ! grep -q "frontend/node_modules/" .gitignore; then
-  echo "Missing .gitignore entry: frontend/node_modules/"
-  missing=1
-fi
+for entry in "${required_gitignore_entries[@]}"; do
+  if ! grep -Fxq "$entry" .gitignore; then
+    echo "Missing .gitignore entry: $entry"
+    missing=1
+  fi
+done
 
 if ! grep -q "Implementation Plans" docs/README.md; then
   echo "Missing docs/README.md section: Implementation Plans"
