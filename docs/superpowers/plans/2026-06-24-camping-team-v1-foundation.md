@@ -311,7 +311,7 @@ required_patterns=(
   'CREATE TABLE `fa_activity_apply`'
   'CREATE TABLE `fa_activity_member`'
   'CREATE TABLE `fa_activity_favorite`'
-  '`audit_mode` enum('\''auto'\'','\''manual'\'')'
+  '`audit_mode` enum('\''auto'\'','\''manual'\'') NOT NULL DEFAULT '\''manual'\'''
   '`joined_people` int unsigned NOT NULL DEFAULT '\''1'\'''
   'UNIQUE KEY `uniq_activity_user` (`activity_id`,`user_id`)'
   'KEY `idx_location` (`latitude`,`longitude`)'

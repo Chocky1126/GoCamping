@@ -113,7 +113,7 @@ check_block_patterns "fa_camp_site" "$(get_table_block "fa_camp_site")" "${camp_
 camp_activity_patterns=(
   '`max_people` int unsigned NOT NULL DEFAULT '\''1'\'''
   '`joined_people` int unsigned NOT NULL DEFAULT '\''1'\'''
-  '`audit_mode` enum('\''auto'\'','\''manual'\'')'
+  '`audit_mode` enum('\''auto'\'','\''manual'\'') NOT NULL DEFAULT '\''manual'\'''
   'KEY `idx_user_id` (`user_id`)'
   'KEY `idx_camp_site_id` (`camp_site_id`)'
   'KEY `idx_status` (`status`)'
