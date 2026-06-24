@@ -357,12 +357,11 @@ Create `backend/database/migrations/001_camping_v1.sql`:
 -- Camping Team Miniapp V1.0 schema
 -- This migration assumes the FastAdmin default fa_user table already exists.
 
+-- FastAdmin already provides avatar and gender; this migration only adds miniapp-specific gaps.
 ALTER TABLE `fa_user`
   ADD COLUMN `openid` varchar(64) DEFAULT NULL COMMENT '微信小程序openid',
   ADD COLUMN `unionid` varchar(64) DEFAULT NULL COMMENT '微信unionid',
-  ADD COLUMN `avatar` varchar(255) DEFAULT NULL COMMENT '头像',
   ADD COLUMN `city` varchar(50) DEFAULT NULL COMMENT '城市',
-  ADD COLUMN `gender` tinyint unsigned DEFAULT '0' COMMENT '性别:0未知,1男,2女',
   ADD UNIQUE KEY `uniq_openid` (`openid`);
 
 CREATE TABLE `fa_camp_site` (
