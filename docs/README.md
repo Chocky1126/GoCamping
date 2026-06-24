@@ -39,3 +39,6 @@ V1.0 不包含：
 - 数据库：MySQL，默认使用 FastAdmin `fa_` 表前缀。
 - 登录：开发期 mock 登录，正式环境使用微信小程序登录并由后端签发 token。
 
+## Implementation Plans
+
+- `superpowers/plans/2026-06-24-camping-team-v1-foundation.md`：项目基础目录、环境示例、验证脚本和 V1.0 数据库 SQL 基线。
