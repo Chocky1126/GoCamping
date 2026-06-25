@@ -9,12 +9,12 @@ fastadmin_repo="${FASTADMIN_REPO:-https://github.com/fastadminnet/fastadmin.git}
 fastadmin_ref="${FASTADMIN_REF:-1.x-dev}"
 backend_dir="$repo_root/backend"
 
-bash scripts/verify-backend-prereqs.sh
-
 if [ -f "$backend_dir/composer.json" ]; then
   echo "FastAdmin backend already appears initialized: backend/composer.json exists."
   exit 0
 fi
+
+bash scripts/verify-backend-prereqs.sh
 
 unexpected_entries="$(find "$backend_dir" -mindepth 1 -maxdepth 1 \
   ! -name README.md \

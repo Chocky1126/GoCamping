@@ -115,4 +115,30 @@ assert_contains "$repo_under_test/backend/.env" "APP_DEBUG = true" "backend/.env
 assert_contains "$repo_under_test/backend/README.md" "This directory is reserved" "backend/README.md should preserve local project guidance."
 test -f "$repo_under_test/backend/.composer-install-ran"
 
+idempotent_repo="$test_root/idempotent-repo"
+mkdir -p "$idempotent_repo/scripts" "$idempotent_repo/backend"
+cp scripts/init-fastadmin-backend.sh "$idempotent_repo/scripts/"
+cat > "$idempotent_repo/scripts/verify-backend-prereqs.sh" <<'STUB'
+#!/usr/bin/env bash
+echo "Verifier should not run for an initialized backend."
+exit 99
+STUB
+chmod +x "$idempotent_repo/scripts/verify-backend-prereqs.sh"
+echo '{"name":"fastadminnet/fastadmin"}' > "$idempotent_repo/backend/composer.json"
+
+if ! idempotent_output="$(cd "$idempotent_repo" && bash scripts/init-fastadmin-backend.sh 2>&1)"; then
+  echo "$idempotent_output"
+  echo "Initializer should no-op when backend/composer.json already exists."
+  exit 1
+fi
+
+case "$idempotent_output" in
+  *"FastAdmin backend already appears initialized"*) ;;
+  *)
+    echo "$idempotent_output"
+    echo "Initializer did not report the idempotent no-op."
+    exit 1
+    ;;
+esac
+
 echo "FastAdmin initializer behavior verified."
