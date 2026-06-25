@@ -21,3 +21,15 @@ This directory is reserved for the FastAdmin / ThinkPHP backend.
 ## Local Setup Notes
 
 Install FastAdmin in this directory before implementing backend tasks. Keep generated framework files inside `backend/` so the repository remains a two-app workspace.
+
+## Bootstrap Status
+
+FastAdmin is not installed yet because this machine currently lacks PHP and Composer.
+
+Run from the repository root:
+
+```bash
+bash scripts/verify-backend-prereqs.sh
+```
+
+Then follow `backend/INSTALL.md`.

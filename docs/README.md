@@ -42,3 +42,4 @@ V1.0 不包含：
 ## Implementation Plans
 
 - `superpowers/plans/2026-06-24-camping-team-v1-foundation.md`：项目基础目录、环境示例、验证脚本和 V1.0 数据库 SQL 基线。
+- `superpowers/plans/2026-06-25-fastadmin-backend-bootstrap-readiness.md`：FastAdmin 后端初始化前置验证、受保护初始化脚本和安装说明。
