@@ -32,4 +32,4 @@ Run from the repository root:
 bash scripts/verify-backend-prereqs.sh
 ```
 
-Then follow `backend/INSTALL.md`.
+Then follow [backend/INSTALL.md](INSTALL.md).
