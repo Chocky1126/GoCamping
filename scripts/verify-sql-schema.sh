@@ -43,11 +43,12 @@ check_global_pattern() {
   fi
 }
 
-check_absent_global_pattern() {
-  local pattern="$1"
+check_absent_global_regex() {
+  local label="$1"
+  local pattern="$2"
 
-  if grep -Fq -- "$pattern" "$schema_file"; then
-    echo "Unexpected SQL pattern: $pattern"
+  if grep -Eq -- "$pattern" "$schema_file"; then
+    echo "Unexpected SQL pattern: $label"
     missing=1
   fi
 }
@@ -87,14 +88,8 @@ for pattern in "${required_global_patterns[@]}"; do
   check_global_pattern "$pattern"
 done
 
-forbidden_global_patterns=(
-  'ADD COLUMN `avatar`'
-  'ADD COLUMN `gender`'
-)
-
-for pattern in "${forbidden_global_patterns[@]}"; do
-  check_absent_global_pattern "$pattern"
-done
+check_absent_global_regex "ADD avatar column variant" 'ADD[[:space:]]+(COLUMN[[:space:]]+)?(IF[[:space:]]+NOT[[:space:]]+EXISTS[[:space:]]+)?`avatar`'
+check_absent_global_regex "ADD gender column variant" 'ADD[[:space:]]+(COLUMN[[:space:]]+)?(IF[[:space:]]+NOT[[:space:]]+EXISTS[[:space:]]+)?`gender`'
 
 fa_user_alter_patterns=(
   'ADD COLUMN `openid` varchar(64) DEFAULT NULL'
