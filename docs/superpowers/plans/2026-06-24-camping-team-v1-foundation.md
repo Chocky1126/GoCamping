@@ -287,7 +287,7 @@ Expected result: a commit containing the foundation directories, environment exa
 
 - Create: `scripts/verify-sql-schema.sh`
 - Create: `backend/database/migrations/001_camping_v1.sql`
-- Modify: `backend/database/migrations/.gitkeep`
+- Delete: `backend/database/migrations/.gitkeep`
 
 - [ ] **Step 1: Write the failing SQL schema verification script**
 
