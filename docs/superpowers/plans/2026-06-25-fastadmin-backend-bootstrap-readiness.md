@@ -188,10 +188,16 @@ git clone --depth 1 --branch "$fastadmin_ref" "$fastadmin_repo" "$tmpdir/fastadm
 
 rsync -a \
   --exclude ".git" \
+  --exclude "README.md" \
   "$tmpdir/fastadmin/" \
   "$backend_dir/"
 
-cp backend/.env.example backend/.env
+if [ ! -f "$backend_dir/.env.sample" ]; then
+  echo "FastAdmin .env.sample was not found after clone."
+  exit 1
+fi
+
+cp "$backend_dir/.env.sample" "$backend_dir/.env"
 
 (cd backend && composer install)
 
@@ -334,12 +340,7 @@ FASTADMIN_REPO=https://github.com/fastadminnet/fastadmin.git FASTADMIN_REF=1.x-d
 
 ## After Initialization
 
-Run:
-
-```bash
-cd backend
-composer install
-```
+The initializer copies FastAdmin's `.env.sample` to `backend/.env` and runs `composer install` inside `backend/`.
 
 Then configure:
 

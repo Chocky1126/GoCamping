@@ -40,10 +40,16 @@ git clone --depth 1 --branch "$fastadmin_ref" "$fastadmin_repo" "$tmpdir/fastadm
 
 rsync -a \
   --exclude ".git" \
+  --exclude "README.md" \
   "$tmpdir/fastadmin/" \
   "$backend_dir/"
 
-cp backend/.env.example backend/.env
+if [ ! -f "$backend_dir/.env.sample" ]; then
+  echo "FastAdmin .env.sample was not found after clone."
+  exit 1
+fi
+
+cp "$backend_dir/.env.sample" "$backend_dir/.env"
 
 (cd backend && composer install)
 

@@ -58,12 +58,7 @@ FASTADMIN_REPO=https://github.com/fastadminnet/fastadmin.git FASTADMIN_REF=1.x-d
 
 ## After Initialization
 
-Run:
-
-```bash
-cd backend
-composer install
-```
+The initializer copies FastAdmin's `.env.sample` to `backend/.env` and runs `composer install` inside `backend/`.
 
 Then configure:
 
