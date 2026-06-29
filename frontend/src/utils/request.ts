@@ -11,6 +11,7 @@ export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
   data?: Record<string, unknown>
   auth?: boolean
+  silent?: boolean
 }
 
 export async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
@@ -39,7 +40,9 @@ export async function request<T>(url: string, options: RequestOptions = {}): Pro
 
   if (!payload || payload.code !== 1) {
     const message = payload?.msg || '请求失败'
-    uni.showToast({ title: message, icon: 'none' })
+    if (!options.silent) {
+      uni.showToast({ title: message, icon: 'none' })
+    }
     throw new Error(message)
   }
 

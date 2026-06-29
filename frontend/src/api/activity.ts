@@ -67,7 +67,7 @@ export async function withActivityMockFallback<T>(source: () => Promise<T>, fall
   try {
     return await source()
   } catch (error) {
-    console.warn('[activity] API unavailable, using local mock fallback.', error)
+    console.info('[activity] API unavailable, using local mock fallback.', error)
     return fallback()
   }
 }
@@ -77,7 +77,8 @@ export function getActivityList(params: ActivityListQuery = {}) {
     () =>
       request<ActivityListResult>('/activity/list', {
         data: params as Record<string, unknown>,
-        auth: false
+        auth: false,
+        silent: true
       }),
     () => getMockActivityList(params)
   )
@@ -88,7 +89,8 @@ export function getActivityDetail(id: number) {
     () =>
       request<ActivityDetail>('/activity/detail', {
         data: { id },
-        auth: false
+        auth: false,
+        silent: true
       }),
     () => getMockActivityDetail(id)
   )

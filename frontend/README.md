@@ -22,6 +22,8 @@ This directory is reserved for the Uni-app + Vue3 miniapp frontend.
 
 The Uni-app Vue3 scaffold is initialized. Use Wot Design Uni through Uni-app `easycom` rules in `src/pages.json`.
 
+Activity list and detail pages call `src/api/activity.ts`. During local development, if the FastAdmin API is not available yet, the activity API client falls back to `src/api/activity.mock.ts` so page work remains runnable.
+
 ## Local Verification
 
 This machine may not have global `node` or `npm`. Use the Codex bundled runtime:
@@ -29,6 +31,7 @@ This machine may not have global `node` or `npm`. Use the Codex bundled runtime:
 ```bash
 PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend install
 PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run verify:scaffold
+PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run verify:activity-pages
 PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run typecheck
 PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run build:h5
 ```

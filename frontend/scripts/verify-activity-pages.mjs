@@ -18,6 +18,7 @@ function assertIncludes(file, content, snippets) {
 }
 
 const requiredFiles = [
+  'src/utils/request.ts',
   'src/api/activity.ts',
   'src/api/activity.mock.ts',
   'src/pages/activity/list.vue',
@@ -37,6 +38,9 @@ if (!packageJson.scripts?.['verify:activity-pages']) {
   process.exit(1)
 }
 
+const request = read('src/utils/request.ts')
+assertIncludes('src/utils/request.ts', request, ['silent?: boolean', '!options.silent'])
+
 const api = read('src/api/activity.ts')
 assertIncludes('src/api/activity.ts', api, [
   'ActivityListQuery',
@@ -44,6 +48,8 @@ assertIncludes('src/api/activity.ts', api, [
   'getMockActivityList',
   'getMockActivityDetail',
   'withActivityMockFallback',
+  'console.info',
+  'silent: true',
   'apply_status',
   'is_favorite'
 ])
