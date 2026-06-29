@@ -1,0 +1,34 @@
+{
+  "name": "camping-team-miniapp-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:h5": "uni -p h5 --host 0.0.0.0",
+    "build:h5": "uni build -p h5",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "typecheck": "vue-tsc --noEmit",
+    "verify:scaffold": "node scripts/verify-frontend-scaffold.mjs",
+    "verify:activity-pages": "node scripts/verify-activity-pages.mjs"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "vue3",
+    "@dcloudio/uni-components": "vue3",
+    "@dcloudio/uni-h5": "vue3",
+    "@dcloudio/uni-mp-weixin": "vue3",
+    "pinia": "2.1.7",
+    "vue": "3.4.21",
+    "vue-demi": "0.14.10",
+    "wot-design-uni": "1.14.0"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "3.4.31",
+    "@dcloudio/vite-plugin-uni": "vue3",
+    "@types/node": "26.0.1",
+    "sass": "1.101.0",
+    "typescript": "6.0.3",
+    "vite": "8.1.0",
+    "vue-tsc": "3.3.5"
+  }
+}
