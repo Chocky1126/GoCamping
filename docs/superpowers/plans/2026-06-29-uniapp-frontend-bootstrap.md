@@ -80,8 +80,9 @@ Create `frontend/scripts/verify-frontend-scaffold.mjs`:
 ```js
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const frontendRoot = path.resolve(new URL('..', import.meta.url).pathname, '..')
+const frontendRoot = fileURLToPath(new URL('..', import.meta.url))
 
 const requiredFiles = [
   'package.json',
@@ -304,12 +305,13 @@ Expected result: a commit containing only the verifier.
 ```ts
 import { defineConfig } from 'vite'
 import uni from '@dcloudio/vite-plugin-uni'
+import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [uni()],
   resolve: {
     alias: {
-      '@': '/src'
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   }
 })
