@@ -1,0 +1,23 @@
+{
+  "name": "露营组队",
+  "appid": "__UNI__CAMPTEAM",
+  "description": "面向露营爱好者的活动发布、组队报名和营地推荐小程序",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": {}
+  },
+  "h5": {
+    "router": {
+      "mode": "hash"
+    }
+  }
+}
