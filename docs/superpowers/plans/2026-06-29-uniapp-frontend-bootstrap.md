@@ -21,6 +21,7 @@
   - pnpm: `/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/pnpm`
 - Package checks on 2026-06-29:
   - `@dcloudio/vite-plugin-uni@vue3` peer dependency: `vite: 8.1.0`
+  - `@dcloudio/uni-components@vue3`: `3.0.0-alpha-1000920260626810`
   - `wot-design-uni`: `1.14.0`
   - `pinia`: `2.1.7` to stay compatible with Vue 3.4.21
   - `vue`: `3.4.21` to satisfy the Uni-app `@vue/server-renderer@3.4.21` peer dependency
@@ -158,7 +159,7 @@ if (missingScripts.length > 0) {
   process.exit(1)
 }
 
-const requiredDependencies = ['@dcloudio/uni-app', '@dcloudio/uni-h5', '@dcloudio/uni-mp-weixin', 'pinia', 'vue', 'wot-design-uni']
+const requiredDependencies = ['@dcloudio/uni-app', '@dcloudio/uni-components', '@dcloudio/uni-h5', '@dcloudio/uni-mp-weixin', 'pinia', 'vue', 'vue-demi', 'wot-design-uni']
 const missingDependencies = requiredDependencies.filter((dependency) => !packageJson.dependencies?.[dependency])
 
 if (missingDependencies.length > 0) {
@@ -257,10 +258,12 @@ Expected result: a commit containing only the verifier.
   },
   "dependencies": {
     "@dcloudio/uni-app": "vue3",
+    "@dcloudio/uni-components": "vue3",
     "@dcloudio/uni-h5": "vue3",
     "@dcloudio/uni-mp-weixin": "vue3",
     "pinia": "2.1.7",
     "vue": "3.4.21",
+    "vue-demi": "0.14.10",
     "wot-design-uni": "1.14.0"
   },
   "devDependencies": {
@@ -306,8 +309,11 @@ Expected result: a commit containing only the verifier.
 
 ```ts
 import { defineConfig } from 'vite'
-import uni from '@dcloudio/vite-plugin-uni'
+import uniPlugin from '@dcloudio/vite-plugin-uni'
 import { fileURLToPath, URL } from 'node:url'
+
+const uniModule = uniPlugin as typeof uniPlugin & { default?: typeof uniPlugin }
+const uni = uniModule.default ?? uniModule
 
 export default defineConfig({
   plugins: [uni()],
@@ -367,9 +373,6 @@ onShow(() => {})
 onHide(() => {})
 </script>
 
-<style lang="scss">
-@import './styles/variables.scss';
-</style>
 ```
 
 Create `frontend/src/env.d.ts`:
@@ -590,7 +593,7 @@ $camp-danger: #c4513f;
 Create `frontend/src/styles/global.scss`:
 
 ```scss
-@import './variables.scss';
+@use './variables.scss' as *;
 
 page {
   min-height: 100%;
@@ -1082,7 +1085,10 @@ Create `frontend/src/components/ActivityCard.vue`:
 ```vue
 <template>
   <view class="activity-card" @tap="$emit('select')">
-    <image class="activity-card__cover" :src="cover" mode="aspectFill" />
+    <image v-if="cover" class="activity-card__cover" :src="cover" mode="aspectFill" />
+    <view v-else class="activity-card__cover activity-card__cover--fallback">
+      <text>Camping</text>
+    </view>
     <view class="activity-card__body">
       <view class="activity-card__header">
         <text class="activity-card__title">{{ title }}</text>
@@ -1115,7 +1121,7 @@ withDefaults(
     fee: string
   }>(),
   {
-    cover: '/static/activity-placeholder.png',
+    cover: '',
     address: '地点待定'
   }
 )
@@ -1133,6 +1139,16 @@ withDefaults(
   width: 100%;
   height: 260rpx;
   background: #dfe7dc;
+}
+
+.activity-card__cover--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dfe7dc 0%, #f2b84b 100%);
+  color: #2f6f4e;
+  font-size: 32rpx;
+  font-weight: 800;
 }
 
 .activity-card__body {
@@ -1167,7 +1183,10 @@ Create `frontend/src/components/CampCard.vue`:
 ```vue
 <template>
   <view class="camp-card" @tap="$emit('select')">
-    <image class="camp-card__cover" :src="cover" mode="aspectFill" />
+    <image v-if="cover" class="camp-card__cover" :src="cover" mode="aspectFill" />
+    <view v-else class="camp-card__cover camp-card__cover--fallback">
+      <text>Camp</text>
+    </view>
     <view class="camp-card__body">
       <text class="camp-card__name">{{ name }}</text>
       <text class="camp-card__address">{{ address }}</text>
@@ -1189,7 +1208,7 @@ withDefaults(
     score?: string
   }>(),
   {
-    cover: '/static/camp-placeholder.png',
+    cover: '',
     address: '地址待完善',
     score: '5.0'
   }
@@ -1211,6 +1230,16 @@ withDefaults(
   height: 140rpx;
   border-radius: 6rpx;
   background: #dfe7dc;
+}
+
+.camp-card__cover--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dfe7dc 0%, #e4f1e9 100%);
+  color: #2f6f4e;
+  font-size: 26rpx;
+  font-weight: 800;
 }
 
 .camp-card__body {

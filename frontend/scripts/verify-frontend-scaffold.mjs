@@ -78,7 +78,7 @@ if (missingScripts.length > 0) {
   process.exit(1)
 }
 
-const requiredDependencies = ['@dcloudio/uni-app', '@dcloudio/uni-h5', '@dcloudio/uni-mp-weixin', 'pinia', 'vue', 'wot-design-uni']
+const requiredDependencies = ['@dcloudio/uni-app', '@dcloudio/uni-components', '@dcloudio/uni-h5', '@dcloudio/uni-mp-weixin', 'pinia', 'vue', 'vue-demi', 'wot-design-uni']
 const missingDependencies = requiredDependencies.filter((dependency) => !packageJson.dependencies?.[dependency])
 
 if (missingDependencies.length > 0) {

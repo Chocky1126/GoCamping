@@ -11,6 +11,9 @@ importers:
       '@dcloudio/uni-app':
         specifier: vue3
         version: 3.0.0-alpha-1000920260626810(@dcloudio/types@3.4.31)(postcss@8.5.16)(vite@8.1.0(@types/node@26.0.1)(esbuild@0.27.7)(sass@1.101.0)(terser@5.48.0))(vue@3.4.21(typescript@6.0.3))
+      '@dcloudio/uni-components':
+        specifier: vue3
+        version: 3.0.0-alpha-1000920260626810(postcss@8.5.16)(vite@8.1.0(@types/node@26.0.1)(esbuild@0.27.7)(sass@1.101.0)(terser@5.48.0))(vue@3.4.21(typescript@6.0.3))
       '@dcloudio/uni-h5':
         specifier: vue3
         version: 3.0.0-alpha-1000920260626810(postcss@8.5.16)(vite@8.1.0(@types/node@26.0.1)(esbuild@0.27.7)(sass@1.101.0)(terser@5.48.0))(vue@3.4.21(typescript@6.0.3))
@@ -23,6 +26,9 @@ importers:
       vue:
         specifier: 3.4.21
         version: 3.4.21(typescript@6.0.3)
+      vue-demi:
+        specifier: 0.14.10
+        version: 0.14.10(vue@3.4.21(typescript@6.0.3))
       wot-design-uni:
         specifier: 1.14.0
         version: 1.14.0(vue@3.4.21(typescript@6.0.3))
