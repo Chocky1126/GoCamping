@@ -34,7 +34,7 @@
 - Create: `frontend/tsconfig.json` for TypeScript and Uni-app global types.
 - Create: `frontend/vite.config.ts` for `@dcloudio/vite-plugin-uni`.
 - Create: `frontend/index.html` for H5 entry.
-- Create: `frontend/src/main.ts` to install Pinia and Wot Design Uni.
+- Create: `frontend/src/main.ts` to install Pinia. Wot Design Uni components are resolved by Uni-app easycom in `frontend/src/pages.json`.
 - Create: `frontend/src/App.vue` for app-level lifecycle and global style import.
 - Create: `frontend/src/manifest.json` for app metadata and WeChat miniapp config placeholders.
 - Create: `frontend/src/pages.json` for routes and TabBar.
@@ -289,8 +289,10 @@ Expected result: a commit containing only the verifier.
     "resolveJsonModule": true,
     "isolatedModules": true,
     "esModuleInterop": true,
+    "skipLibCheck": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "types": ["@dcloudio/types", "vite/client"],
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]
@@ -341,15 +343,12 @@ Create `frontend/src/main.ts`:
 ```ts
 import { createSSRApp } from 'vue'
 import { createPinia } from 'pinia'
-import WotDesign from 'wot-design-uni'
 import App from './App.vue'
 import './styles/global.scss'
-import 'wot-design-uni/index.css'
 
 export function createApp() {
   const app = createSSRApp(App)
   app.use(createPinia())
-  app.use(WotDesign)
 
   return {
     app
@@ -420,6 +419,12 @@ Create `frontend/src/pages.json`:
 
 ```json
 {
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue"
+    }
+  },
   "pages": [
     {
       "path": "pages/index/index",
