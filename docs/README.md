@@ -43,3 +43,4 @@ V1.0 不包含：
 
 - `superpowers/plans/2026-06-24-camping-team-v1-foundation.md`：项目基础目录、环境示例、验证脚本和 V1.0 数据库 SQL 基线。
 - `superpowers/plans/2026-06-25-fastadmin-backend-bootstrap-readiness.md`：FastAdmin 后端初始化前置验证、受保护初始化脚本和安装说明。
+- `superpowers/plans/2026-06-29-uniapp-frontend-bootstrap.md`：Uni-app + Vue3 前端骨架、TabBar 页面、请求/store 基础设施和 H5 构建验证。

@@ -20,4 +20,17 @@ This directory is reserved for the Uni-app + Vue3 miniapp frontend.
 
 ## Local Setup Notes
 
-Initialize Uni-app with Vue3 in this directory before implementing frontend tasks. Use Wot Design Uni for V1.0 components.
+The Uni-app Vue3 scaffold is initialized. Use Wot Design Uni through Uni-app `easycom` rules in `src/pages.json`.
+
+## Local Verification
+
+This machine may not have global `node` or `npm`. Use the Codex bundled runtime:
+
+```bash
+PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend install
+PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run verify:scaffold
+PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run typecheck
+PATH="/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:/Users/chocky/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin:$PATH" pnpm --dir frontend run build:h5
+```
+
+The H5 build currently emits Sass deprecation warnings from Wot Design Uni internals, but exits successfully.
