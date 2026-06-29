@@ -6,7 +6,7 @@
 
 **Architecture:** Keep the first frontend slice intentionally thin: framework configuration, shared utilities, typed API clients, Pinia user store, reusable list cards, and page shells that map to the existing V1.0 documents. Do not implement real business workflows in this task; later tasks will fill activity APIs/pages, login behavior, and camp details against real backend endpoints.
 
-**Tech Stack:** Uni-app Vue3, Vite 8.1.0, Pinia 3.0.4, Wot Design Uni 1.14.0, TypeScript 6.0.3, vue-tsc 3.3.5, pnpm from Codex bundled runtime.
+**Tech Stack:** Uni-app Vue3, Vue 3.4.21, Vite 8.1.0, Pinia 2.1.7, Wot Design Uni 1.14.0, TypeScript 6.0.3, vue-tsc 3.3.5, pnpm from Codex bundled runtime.
 
 ---
 
@@ -22,8 +22,8 @@
 - Package checks on 2026-06-29:
   - `@dcloudio/vite-plugin-uni@vue3` peer dependency: `vite: 8.1.0`
   - `wot-design-uni`: `1.14.0`
-  - `pinia`: `3.0.4`
-  - `vue`: `3.5.39`
+  - `pinia`: `2.1.7` to stay compatible with Vue 3.4.21
+  - `vue`: `3.4.21` to satisfy the Uni-app `@vue/server-renderer@3.4.21` peer dependency
   - `typescript`: `6.0.3`
   - `vue-tsc`: `3.3.5`
   - `@dcloudio/types`: `3.4.31`
@@ -259,8 +259,8 @@ Expected result: a commit containing only the verifier.
     "@dcloudio/uni-app": "vue3",
     "@dcloudio/uni-h5": "vue3",
     "@dcloudio/uni-mp-weixin": "vue3",
-    "pinia": "3.0.4",
-    "vue": "3.5.39",
+    "pinia": "2.1.7",
+    "vue": "3.4.21",
     "wot-design-uni": "1.14.0"
   },
   "devDependencies": {
