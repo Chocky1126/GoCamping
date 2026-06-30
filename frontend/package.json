@@ -10,7 +10,8 @@
     "build:mp-weixin": "uni build -p mp-weixin",
     "typecheck": "vue-tsc --noEmit",
     "verify:scaffold": "node scripts/verify-frontend-scaffold.mjs",
-    "verify:activity-pages": "node scripts/verify-activity-pages.mjs"
+    "verify:activity-pages": "node scripts/verify-activity-pages.mjs",
+    "verify:camp-pages": "node scripts/verify-camp-pages.mjs"
   },
   "dependencies": {
     "@dcloudio/uni-app": "vue3",
