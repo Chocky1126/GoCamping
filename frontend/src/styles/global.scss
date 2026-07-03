@@ -1,0 +1,57 @@
+@use './variables.scss' as *;
+
+page {
+  --camp-bg: #{$camp-bg};
+  --camp-surface: #{$camp-surface};
+  --camp-surface-soft: #{$camp-surface-soft};
+  --camp-text: #{$camp-text};
+  --camp-muted: #{$camp-muted};
+  --camp-border: #{$camp-border};
+  --camp-green: #{$camp-green};
+  --camp-green-deep: #{$camp-green-deep};
+  --camp-lime: #{$camp-lime};
+  --camp-orange: #{$camp-orange};
+  --camp-sky: #{$camp-sky};
+  --camp-danger: #{$camp-danger};
+  --camp-ink: #{$camp-ink};
+  --camp-shadow: #{$camp-shadow};
+  --camp-radius: #{$camp-radius};
+  --camp-radius-lg: #{$camp-radius-lg};
+
+  min-height: 100%;
+  background: $camp-bg;
+  color: $camp-text;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.page--flush {
+  padding: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 34rpx 0 20rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: $camp-ink;
+}
+
+.section-title__action {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: $camp-muted;
+}
+
+.muted-text {
+  color: $camp-muted;
+}

@@ -1,0 +1,100 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "露营组队"
+      }
+    },
+    {
+      "path": "pages/activity/list",
+      "style": {
+        "navigationBarTitleText": "活动"
+      }
+    },
+    {
+      "path": "pages/activity/detail",
+      "style": {
+        "navigationBarTitleText": "活动详情"
+      }
+    },
+    {
+      "path": "pages/activity/create",
+      "style": {
+        "navigationBarTitleText": "发布活动"
+      }
+    },
+    {
+      "path": "pages/activity/apply",
+      "style": {
+        "navigationBarTitleText": "报名确认"
+      }
+    },
+    {
+      "path": "pages/camp/list",
+      "style": {
+        "navigationBarTitleText": "营地"
+      }
+    },
+    {
+      "path": "pages/camp/detail",
+      "style": {
+        "navigationBarTitleText": "营地详情"
+      }
+    },
+    {
+      "path": "pages/team/my",
+      "style": {
+        "navigationBarTitleText": "我的组队"
+      }
+    },
+    {
+      "path": "pages/user/profile",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/user/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "露营组队",
+    "navigationBarBackgroundColor": "#F5F7F2",
+    "backgroundColor": "#F5F7F2"
+  },
+  "tabBar": {
+    "color": "#73766F",
+    "selectedColor": "#2F7D32",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/activity/list",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/camp/list",
+        "text": "营地"
+      },
+      {
+        "pagePath": "pages/user/profile",
+        "text": "我的"
+      }
+    ]
+  }
+}
