@@ -43,7 +43,7 @@ function assertAsset(relativePath) {
 const packageJson = JSON.parse(read('package.json'))
 
 if (packageJson.scripts?.['verify:style'] !== 'node scripts/verify-youth-outdoor-style.mjs') {
-  throw new Error('package.json is missing script: verify:style')
+  throw new Error('package.json must define "verify:style": "node scripts/verify-youth-outdoor-style.mjs"')
 }
 
 assertIncludes('src/styles/variables.scss', ['$camp-lime', '$camp-orange', '$camp-sky', '$camp-ink'])
