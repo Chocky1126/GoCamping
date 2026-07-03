@@ -70,12 +70,12 @@
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "露营组队",
-    "navigationBarBackgroundColor": "#F7F5EF",
-    "backgroundColor": "#F7F5EF"
+    "navigationBarBackgroundColor": "#F5F7F2",
+    "backgroundColor": "#F5F7F2"
   },
   "tabBar": {
-    "color": "#7B7B72",
-    "selectedColor": "#2F6F4E",
+    "color": "#73766F",
+    "selectedColor": "#2F7D32",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
