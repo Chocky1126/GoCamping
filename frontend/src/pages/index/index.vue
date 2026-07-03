@@ -3,7 +3,7 @@
     <view class="home-hero">
       <view class="home-hero__overlay" />
       <view class="home-hero__content">
-        <text class="home-hero__brand">山野周末社</text>
+        <text class="home-hero__brand">露营组队</text>
         <text class="home-hero__title">周末去山野成团</text>
         <text class="home-hero__subtitle">找活动 · 找营地 · 找伙伴</text>
         <view class="home-hero__actions">
@@ -51,7 +51,7 @@ const activity = {
   joinedPeople: 12,
   maxPeople: 18,
   fee: '99.00',
-  dateRange: '07.06 周六 09:00-17:30',
+  dateRange: '07.04 周六 09:00-17:30',
   leaderName: '阿野',
   tags: ['轻徒步', '露营体验', '新手友好']
 }

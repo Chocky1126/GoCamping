@@ -1,6 +1,6 @@
 <template>
   <view class="camp-card" @tap="$emit('select')">
-    <image class="camp-card__cover" :src="cover" mode="aspectFill" />
+    <image class="camp-card__cover" :src="coverSrc" mode="aspectFill" />
 
     <view class="camp-card__body">
       <view class="camp-card__header">
@@ -28,14 +28,16 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 defineEmits<{
   select: []
 }>()
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     name: string
-    cover?: string
+    cover?: string | null
     address?: string
     score?: string
     price?: string | number
@@ -49,6 +51,8 @@ withDefaults(
     features: () => []
   }
 )
+
+const coverSrc = computed(() => props.cover || '/static/images/camp-valley-pine.png')
 </script>
 
 <style scoped lang="scss">

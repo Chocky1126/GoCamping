@@ -1,7 +1,7 @@
 <template>
   <view class="activity-card" @tap="$emit('select')">
     <view class="activity-card__media">
-      <image class="activity-card__cover" :src="cover" mode="aspectFill" />
+      <image class="activity-card__cover" :src="coverSrc" mode="aspectFill" />
       <StatusTag class="activity-card__status" :label="statusLabel" tone="success" />
     </view>
 
@@ -32,16 +32,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import StatusTag from './StatusTag.vue'
 
 defineEmits<{
   select: []
 }>()
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
-    cover?: string
+    cover?: string | null
     statusLabel: string
     address?: string
     joinedPeople: number
@@ -59,6 +60,8 @@ withDefaults(
     tags: () => []
   }
 )
+
+const coverSrc = computed(() => props.cover || '/static/images/activity-forest-hike.png')
 </script>
 
 <style scoped lang="scss">
