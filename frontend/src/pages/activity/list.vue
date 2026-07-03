@@ -37,7 +37,7 @@ const activityItems = [
     joinedPeople: 12,
     maxPeople: 18,
     fee: '99.00',
-    dateRange: '07.06 周六 09:00-17:30',
+    dateRange: '07.04 周六 09:00-17:30',
     leaderName: '阿野',
     tags: ['轻徒步', '露营体验', '新手友好']
   },
@@ -49,7 +49,7 @@ const activityItems = [
     joinedPeople: 16,
     maxPeople: 24,
     fee: '128.00',
-    dateRange: '07.07 周日 15:00-21:00',
+    dateRange: '07.05 周日 15:00-21:00',
     leaderName: '小满',
     tags: ['日落', '营火', '拍照友好']
   }
