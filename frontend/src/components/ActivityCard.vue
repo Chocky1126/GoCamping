@@ -1,18 +1,31 @@
 <template>
   <view class="activity-card" @tap="$emit('select')">
-    <image v-if="cover" class="activity-card__cover" :src="cover" mode="aspectFill" />
-    <view v-else class="activity-card__cover activity-card__cover--fallback">
-      <text>Camping</text>
+    <view class="activity-card__media">
+      <image class="activity-card__cover" :src="cover" mode="aspectFill" />
+      <StatusTag class="activity-card__status" :label="statusLabel" tone="success" />
     </view>
+
     <view class="activity-card__body">
-      <view class="activity-card__header">
-        <text class="activity-card__title">{{ title }}</text>
-        <StatusTag :label="statusLabel" tone="success" />
+      <view class="activity-card__topline">
+        <text class="activity-card__date">{{ dateRange }}</text>
+        <text class="activity-card__price">¥{{ fee }}</text>
       </view>
-      <text class="activity-card__meta">{{ address }}</text>
-      <view class="activity-card__footer">
-        <text>{{ joinedPeople }}/{{ maxPeople }} 人</text>
-        <text>¥{{ fee }}</text>
+
+      <text class="activity-card__title">{{ title }}</text>
+
+      <view class="activity-card__meta">
+        <text class="activity-card__address">{{ address }}</text>
+        <text class="activity-card__capacity">{{ joinedPeople }}/{{ maxPeople }} 人</text>
+      </view>
+
+      <view v-if="tags.length" class="activity-card__tags">
+        <text v-for="(tag, index) in tags" :key="index" class="activity-card__tag">{{ tag }}</text>
+      </view>
+
+      <view class="activity-card__leader">
+        <text class="activity-card__leader-label">领队</text>
+        <text class="activity-card__leader-name">{{ leaderName }}</text>
+        <text class="activity-card__arrow">›</text>
       </view>
     </view>
   </view>
@@ -33,11 +46,17 @@ withDefaults(
     address?: string
     joinedPeople: number
     maxPeople: number
-    fee: string
+    fee: string | number
+    dateRange?: string
+    leaderName?: string
+    tags?: string[]
   }>(),
   {
-    cover: '',
-    address: '地点待定'
+    cover: '/static/images/activity-forest-hike.png',
+    address: '集合地见详情',
+    dateRange: '周末出发',
+    leaderName: '山野行者',
+    tags: () => []
   }
 )
 </script>
@@ -45,50 +64,133 @@ withDefaults(
 <style scoped lang="scss">
 .activity-card {
   overflow: hidden;
-  border-radius: 8rpx;
-  background: #ffffff;
-  border: 1rpx solid #e4e0d4;
+  border: 1rpx solid var(--camp-border);
+  border-radius: var(--camp-radius-lg);
+  background: var(--camp-surface);
+  box-shadow: var(--camp-shadow);
+}
+
+.activity-card__media {
+  position: relative;
+  width: 100%;
+  height: 300rpx;
+  background: var(--camp-surface-soft);
 }
 
 .activity-card__cover {
+  display: block;
   width: 100%;
-  height: 260rpx;
-  background: #dfe7dc;
+  height: 100%;
 }
 
-.activity-card__cover--fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #dfe7dc 0%, #f2b84b 100%);
-  color: #2f6f4e;
-  font-size: 32rpx;
-  font-weight: 800;
+.activity-card__status {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
 }
 
 .activity-card__body {
-  padding: 22rpx;
+  padding: 24rpx;
 }
 
-.activity-card__header,
-.activity-card__footer {
+.activity-card__topline,
+.activity-card__meta,
+.activity-card__leader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16rpx;
 }
 
-.activity-card__title {
-  flex: 1;
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #20251f;
+.activity-card__date {
+  min-width: 0;
+  color: var(--camp-green-deep);
+  font-size: 24rpx;
+  font-weight: 800;
 }
 
-.activity-card__meta,
-.activity-card__footer {
+.activity-card__price {
+  flex-shrink: 0;
+  color: var(--camp-orange);
+  font-size: 34rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.activity-card__title {
+  display: block;
   margin-top: 14rpx;
+  color: var(--camp-ink);
+  font-size: 34rpx;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.activity-card__meta {
+  margin-top: 14rpx;
+  color: var(--camp-muted);
   font-size: 24rpx;
-  color: #7b7b72;
+}
+
+.activity-card__address {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-card__capacity {
+  flex-shrink: 0;
+  color: var(--camp-green);
+  font-weight: 800;
+}
+
+.activity-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.activity-card__tag {
+  max-width: 100%;
+  padding: 8rpx 14rpx;
+  border-radius: var(--camp-radius);
+  background: var(--camp-surface-soft);
+  color: var(--camp-green-deep);
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.activity-card__leader {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--camp-border);
+}
+
+.activity-card__leader-label {
+  flex-shrink: 0;
+  color: var(--camp-muted);
+  font-size: 22rpx;
+}
+
+.activity-card__leader-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--camp-text);
+  font-size: 24rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-card__arrow {
+  flex-shrink: 0;
+  color: var(--camp-green);
+  font-size: 32rpx;
+  font-weight: 900;
+  line-height: 1;
 }
 </style>

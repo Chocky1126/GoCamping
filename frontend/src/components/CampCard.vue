@@ -1,13 +1,28 @@
 <template>
   <view class="camp-card" @tap="$emit('select')">
-    <image v-if="cover" class="camp-card__cover" :src="cover" mode="aspectFill" />
-    <view v-else class="camp-card__cover camp-card__cover--fallback">
-      <text>Camp</text>
-    </view>
+    <image class="camp-card__cover" :src="cover" mode="aspectFill" />
+
     <view class="camp-card__body">
-      <text class="camp-card__name">{{ name }}</text>
+      <view class="camp-card__header">
+        <text class="camp-card__name">{{ name }}</text>
+        <view class="camp-card__rating">
+          <text class="camp-card__rating-star">★</text>
+          <text>{{ score }}</text>
+        </view>
+      </view>
+
       <text class="camp-card__address">{{ address }}</text>
-      <text class="camp-card__score">推荐 {{ score }}</text>
+
+      <view v-if="features.length" class="camp-card__features">
+        <text v-for="(feature, index) in features" :key="index" class="camp-card__feature">
+          {{ feature }}
+        </text>
+      </view>
+
+      <view class="camp-card__footer">
+        <text class="camp-card__price">¥{{ price }} 起</text>
+        <text class="camp-card__arrow">›</text>
+      </view>
     </view>
   </view>
 </template>
@@ -23,11 +38,15 @@ withDefaults(
     cover?: string
     address?: string
     score?: string
+    price?: string | number
+    features?: string[]
   }>(),
   {
-    cover: '',
+    cover: '/static/images/camp-valley-pine.png',
     address: '地址待完善',
-    score: '5.0'
+    score: '5.0',
+    price: '80',
+    features: () => []
   }
 )
 </script>
@@ -35,47 +54,109 @@ withDefaults(
 <style scoped lang="scss">
 .camp-card {
   display: flex;
-  gap: 18rpx;
-  padding: 18rpx;
-  border-radius: 8rpx;
-  background: #ffffff;
-  border: 1rpx solid #e4e0d4;
+  gap: 20rpx;
+  padding: 20rpx;
+  border: 1rpx solid var(--camp-border);
+  border-radius: var(--camp-radius-lg);
+  background: var(--camp-surface);
+  box-shadow: var(--camp-shadow);
 }
 
 .camp-card__cover {
-  width: 180rpx;
-  height: 140rpx;
-  border-radius: 6rpx;
-  background: #dfe7dc;
-}
-
-.camp-card__cover--fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #dfe7dc 0%, #e4f1e9 100%);
-  color: #2f6f4e;
-  font-size: 26rpx;
-  font-weight: 800;
+  flex: 0 0 206rpx;
+  width: 206rpx;
+  height: 172rpx;
+  border-radius: var(--camp-radius);
+  background: var(--camp-surface-soft);
 }
 
 .camp-card__body {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 10rpx;
 }
 
-.camp-card__name {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #20251f;
+.camp-card__header,
+.camp-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
 }
 
-.camp-card__address,
-.camp-card__score {
+.camp-card__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--camp-ink);
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camp-card__rating {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  border-radius: var(--camp-radius);
+  background: var(--camp-lime);
+  color: var(--camp-ink);
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.camp-card__rating-star {
+  color: var(--camp-orange);
+}
+
+.camp-card__address {
+  overflow: hidden;
+  color: var(--camp-muted);
   font-size: 24rpx;
-  color: #7b7b72;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.camp-card__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  min-height: 34rpx;
+}
+
+.camp-card__feature {
+  max-width: 100%;
+  padding: 7rpx 12rpx;
+  border-radius: var(--camp-radius);
+  background: var(--camp-surface-soft);
+  color: var(--camp-green-deep);
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.camp-card__footer {
+  margin-top: auto;
+}
+
+.camp-card__price {
+  color: var(--camp-orange);
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.camp-card__arrow {
+  flex-shrink: 0;
+  color: var(--camp-green);
+  font-size: 30rpx;
+  font-weight: 900;
+  line-height: 1;
 }
 </style>
